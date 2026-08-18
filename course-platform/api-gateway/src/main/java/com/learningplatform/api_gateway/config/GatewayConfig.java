@@ -29,6 +29,10 @@ public class GatewayConfig {
                         r -> r.path("/api/v1/enrollments/**")
                                 .uri("http://enrollment-service:8083"))
 
+                .route("recommendation-service",
+                        r -> r.path("/api/v1/recommendations/**")
+                                .uri("http://recommendation-service:8000"))
+
                 .build();
     }
 }

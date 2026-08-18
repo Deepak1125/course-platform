@@ -1,7 +1,6 @@
 package com.learningplatform.course.repository;
 
 import com.learningplatform.course.entity.Course;
-import com.learningplatform.course.entity.CourseLevel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -35,7 +34,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     Page<Course> search(
             @Param("keyword") String keyword,
             @Param("category") String category,
-            @Param("level") CourseLevel level,
             @Param("tag") String tag,
             Pageable pageable
     );

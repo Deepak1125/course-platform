@@ -29,6 +29,11 @@ spring:
           predicates:
             - Path=/api/reports/**
 
+        - id: recommendation-service
+          uri: http://host.docker.internal:8000
+          predicates:
+            - Path=/api/v1/recommendations/**
+
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG

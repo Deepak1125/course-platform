@@ -1,7 +1,6 @@
 package com.learningplatform.course.controller;
 
 import com.learningplatform.course.dto.*;
-import com.learningplatform.course.entity.CourseLevel;
 import com.learningplatform.course.security.JwtService;
 import com.learningplatform.course.service.CourseService;
 import com.learningplatform.course.service.VideoStorageService;
@@ -61,7 +60,6 @@ public class CourseController {
     public PageResponse<CourseResponse> search(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
-            @RequestParam(required = false) CourseLevel level,
             @RequestParam(required = false) String tag,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
@@ -69,7 +67,6 @@ public class CourseController {
         return courseService.search(
                 keyword,
                 category,
-                level,
                 tag,
                 page,
                 size

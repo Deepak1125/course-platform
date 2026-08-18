@@ -1,1 +1,246 @@
-<!DOCTYPE html><html><head><title>Dashboard</title><link rel="stylesheet" href="style.css"></head><body><h1>LMS Dashboard</h1><div class="grid"><div class="card"><h3>Courses</h3><span id="courses">0</span></div><div class="card"><h3>Enrollments</h3><span id="enrollments">0</span></div><div class="card"><h3>Completions</h3><span id="completions">0</span></div></div><script src="dashboard.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LMS Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div>
+        <h2>Learning Platform</h2>
+    </div>
+
+    <div class="user-area">
+
+        <span id="userName"></span>
+
+        <span
+            id="userRole"
+            class="role-badge">
+        </span>
+
+        <button
+            class="logout-button"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="welcome">
+
+        <h1>
+            Welcome,
+            <span id="welcomeName"></span>
+        </h1>
+
+        <p id="dashboardDescription"></p>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- ADMIN DASHBOARD -->
+    <!-- ========================= -->
+
+    <section
+        id="adminDashboard"
+        class="role-dashboard"
+        style="display:none;">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="grid">
+
+            <div class="stat-card">
+                <h3>Total Courses</h3>
+                <span id="courses">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Enrollments</h3>
+                <span id="enrollments">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Completions</h3>
+                <span id="completions">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Lessons</h3>
+                <span id="lessons">0</span>
+            </div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h3>Reports</h3>
+
+            <button onclick="loadPopularCourse()">
+                Popular Course
+            </button>
+
+            <button onclick="loadCompletionRate()">
+                Completion Rate
+            </button>
+
+            <div id="reportResult"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- INSTRUCTOR DASHBOARD -->
+    <!-- ========================= -->
+
+    <section
+        id="instructorDashboard"
+        class="role-dashboard"
+        style="display:none;">
+
+        <h2>Instructor Dashboard</h2>
+
+        <div class="section-card">
+
+            <h3>Instructor Access</h3>
+
+            <p>
+                Create and manage your courses,
+                modules and lessons.
+            </p>
+
+            <button onclick="showCreateCourse()">
+                Create Course
+            </button>
+
+        </div>
+
+
+        <div
+            id="createCourseSection"
+            class="section-card"
+            style="display:none;">
+
+            <h3>Create Course</h3>
+
+            <input
+                id="courseTitle"
+                placeholder="Course title"
+            >
+
+            <input
+                id="courseCategory"
+                placeholder="Category"
+            >
+
+            <textarea
+                id="courseIntro"
+                placeholder="Short introduction">
+            </textarea>
+
+            <button onclick="createCourse()">
+                Create Course
+            </button>
+
+            <p id="courseMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- STUDENT DASHBOARD -->
+    <!-- ========================= -->
+
+    <section
+        id="studentDashboard"
+        class="role-dashboard"
+        style="display:none;">
+
+        <h2>Student Dashboard</h2>
+
+
+        <div class="section-card">
+
+            <h3>Browse Courses</h3>
+
+            <div class="search-row">
+
+                <input
+                    id="courseKeyword"
+                    placeholder="Search courses"
+                >
+
+                <button onclick="searchCourses()">
+                    Search
+                </button>
+
+            </div>
+
+            <div id="courseResults"></div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h3>My Learning</h3>
+
+            <button onclick="loadMyEnrollments()">
+                My Enrollments
+            </button>
+
+            <div id="myEnrollments"></div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h3>Recommended Courses</h3>
+
+            <input
+                id="recommendationSkills"
+                placeholder="Skills, e.g. Java, Python, Docker"
+            >
+
+            <button onclick="getRecommendations()">
+                Get Recommendations
+            </button>
+
+            <div id="recommendations"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>

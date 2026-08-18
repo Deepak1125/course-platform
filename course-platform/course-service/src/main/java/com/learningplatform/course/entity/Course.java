@@ -12,13 +12,13 @@ import java.util.List;
 @Entity
 @Table(name = "courses", indexes = {
         @Index(name = "idx_course_category", columnList = "category"),
-        @Index(name = "idx_course_level", columnList = "level"),
         @Index(name = "idx_course_created_by", columnList = "created_by")
 })
 @Getter
 @Setter
 @NoArgsConstructor
 public class Course {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,10 +32,6 @@ public class Course {
     @Column(length = 100)
     private String category;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private CourseLevel level;
-
     @Column(name = "created_by", nullable = false)
     private Long createdBy;
 
@@ -45,15 +41,19 @@ public class Course {
     @Column(nullable = false)
     private OffsetDateTime updatedAt;
 
-    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(
+            mappedBy = "course",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     @OrderBy("sequence ASC")
     private List<CourseModule> modules = new ArrayList<>();
 
     @ManyToMany
     @JoinTable(
-        name = "course_tags",
-        joinColumns = @JoinColumn(name = "course_id"),
-        inverseJoinColumns = @JoinColumn(name = "tag_id")
+            name = "course_tags",
+            joinColumns = @JoinColumn(name = "course_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private List<Tag> tags = new ArrayList<>();
 

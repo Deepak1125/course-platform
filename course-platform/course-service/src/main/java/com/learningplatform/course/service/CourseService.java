@@ -36,7 +36,6 @@ public class CourseService {
         course.setTitle(request.title());
         course.setDescription(request.description());
         course.setCategory(request.category());
-        course.setLevel(request.level());
         course.setCreatedBy(userId);
         course.setTags(resolveTags(request.tags()));
 
@@ -78,7 +77,6 @@ public class CourseService {
         course.setTitle(request.title());
         course.setDescription(request.description());
         course.setCategory(request.category());
-        course.setLevel(request.level());
         course.setTags(resolveTags(request.tags()));
 
         eventPublisher.publishUpdated(
@@ -106,7 +104,6 @@ public class CourseService {
     public PageResponse<CourseResponse> search(
             String keyword,
             String category,
-            CourseLevel level,
             String tag,
             int page,
             int size) {
@@ -140,7 +137,6 @@ public class CourseService {
          */
         if (cleanKeyword == null
                 && cleanCategory == null
-                && level == null
                 && cleanTag == null) {
 
             result = courseRepository.findAll(pageable);
@@ -150,7 +146,6 @@ public class CourseService {
             result = courseRepository.search(
                     cleanKeyword,
                     cleanCategory,
-                    level,
                     cleanTag,
                     pageable
             );
@@ -308,7 +303,6 @@ public class CourseService {
                 course.getTitle(),
                 course.getDescription(),
                 course.getCategory(),
-                course.getLevel(),
                 course.getCreatedBy(),
                 course.getCreatedAt(),
                 course.getUpdatedAt(),
